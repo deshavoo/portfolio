@@ -1,18 +1,19 @@
 import type { NextConfig } from "next";
 
-const env = (name: string) =>
-  process.env[`NEXT_PUBLIC_${name}`] ?? process.env[`VITE_${name}`] ?? "";
+// EmailJS IDs are public: the browser sends them with every message.
+// Variables set on Vercel override these defaults.
+const env = (name: string, fallback: string) =>
+  process.env[`NEXT_PUBLIC_${name}`] || process.env[`VITE_${name}`] || fallback;
 
 const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
   experimental: { globalNotFound: true },
-  // The contact form keeps working with the VITE_* variables already set on Vercel.
   env: {
-    EMAILJS_SERVICE_ID: env("EMAILJS_SERVICE_ID"),
-    EMAILJS_TEMPLATE_ID: env("EMAILJS_TEMPLATE_ID"),
-    EMAILJS_PUBLIC_KEY: env("EMAILJS_PUBLIC_KEY"),
+    EMAILJS_SERVICE_ID: env("EMAILJS_SERVICE_ID", "service_0ldcqv2"),
+    EMAILJS_TEMPLATE_ID: env("EMAILJS_TEMPLATE_ID", "template_pc7cext"),
+    EMAILJS_PUBLIC_KEY: env("EMAILJS_PUBLIC_KEY", "l5AMqt3kPqmat5Gxn"),
   },
 };
 

@@ -19,7 +19,7 @@ npm run build
 
 ## Environment variables
 
-The contact form uses EmailJS. Set these, with either a `NEXT_PUBLIC_` or a `VITE_` prefix:
+The contact form uses EmailJS, with default IDs in `next.config.ts`. To override them, set these with either a `NEXT_PUBLIC_` or a `VITE_` prefix:
 `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`.
 
 Set `NEXT_PUBLIC_SITE_URL` if the domain changes. Canonical links, the sitemap and share images use it.
