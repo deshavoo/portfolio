@@ -1,4 +1,19 @@
 import type { StaticImageData } from "next/image";
+import amalia1 from "@/images/amalia1.webp";
+import amalia2 from "@/images/amalia2.webp";
+import callcenter1 from "@/images/callcenter1.webp";
+import callcenter2 from "@/images/callcenter2.webp";
+import callcenter3 from "@/images/callcenter3.webp";
+import devices1 from "@/images/devices1.webp";
+import devices2 from "@/images/devices2.webp";
+import devices3 from "@/images/devices3.webp";
+import erp1 from "@/images/erp1.webp";
+import erp2 from "@/images/erp2.webp";
+import erp3 from "@/images/erp3.webp";
+import rnq1 from "@/images/rnq1.webp";
+import social1 from "@/images/social1.webp";
+import social2 from "@/images/social2.webp";
+import social3 from "@/images/social3.webp";
 import systemContent from "@/images/system-content.webp";
 import systemSales from "@/images/system-sales.webp";
 import systemTasks from "@/images/system-tasks.webp";
@@ -67,6 +82,10 @@ export const systems: System[] = [
       "A live screen over WebRTC, and instant commands over WebSocket.",
     ],
     stack: ["Electron", "Fastify", "WebSocket", "WebRTC"],
+    screens: {
+      images: [devices1, devices2, devices3],
+      caption: "The device list, the warning before a restart, and the activity log. The interface is in Arabic, with sample data.",
+    },
     steps: "What happens when support takes over a PC",
     stops: [
       { name: "Dashboard", note: "A support admin asks to control a company PC." },
@@ -91,6 +110,10 @@ export const systems: System[] = [
       "Publishing through Meta's official API, and video made with Remotion.",
     ],
     stack: ["Next.js", "BullMQ", "Redis", "Docker", "Meta Graph API", "Remotion"],
+    screens: {
+      images: [social1, social2, social3],
+      caption: "The desk, the approval queue and post performance. Brands and figures are sample data.",
+    },
     steps: "What happens before a post goes live",
     stops: [
       { name: "Draft", note: "AI helps write the first version." },
@@ -115,6 +138,10 @@ export const systems: System[] = [
       "Business rules and data access kept in separate layers, so each can change without breaking the other.",
     ],
     stack: ["Electron", "React", "Express", "PostgreSQL", "Prisma"],
+    screens: {
+      images: [erp1, erp2, erp3],
+      caption: "The sales screen, stock movements and customers. The interface is in Arabic, with sample data.",
+    },
     steps: "What happens when a cashier makes a sale",
     stops: [
       { name: "Sales screen", note: "The cashier completes a sale on a Windows PC." },
@@ -139,6 +166,10 @@ export const systems: System[] = [
       "Statistics on calls.",
     ],
     stack: ["React", "JsSIP", "Fastify", "Prisma", "Asterisk ARI"],
+    screens: {
+      images: [callcenter1, callcenter2, callcenter3],
+      caption: "The day's numbers, the call list and a customer's record. The interface is in Arabic, with sample data.",
+    },
     steps: "What happens when a customer calls",
     stops: [
       { name: "Caller", note: "A customer calls in." },
@@ -164,6 +195,10 @@ export const systems: System[] = [
     ],
     stack: ["Next.js", "Neon PostgreSQL", "Drizzle", "Better Auth", "Vercel Blob", "Prisma", "NextAuth"],
     sites: ["Amalia Jewellery", "RNQ Group"],
+    screens: {
+      images: [amalia1, rnq1, amalia2],
+      caption: "Amalia Jewellery and RNQ Group, from the live stores.",
+    },
     steps: "What happens when a shopper opens the store",
     stops: [
       { name: "Storefront", note: "A shopper browses the products in Arabic." },

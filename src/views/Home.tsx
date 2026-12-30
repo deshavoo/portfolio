@@ -142,7 +142,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 <RouteMap stops={s.stops.map((x) => x.name)} label={t.route} rtl={rtl} />
                 {s.screens && (
                   <figure className="mt-10">
-                    <SiteGallery name={s.name} images={s.screens.images} t={t.gallery} tall />
+                    <SiteGallery name={s.name} images={s.screens.images} t={t.gallery} tall={!s.sites} />
                     <figcaption className="mt-3 text-muted">{s.screens.caption}</figcaption>
                   </figure>
                 )}

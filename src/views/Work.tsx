@@ -100,7 +100,7 @@ export default function Work({ lang, slug }: Props) {
         />
       </section>
 
-      {system.screens && (
+      {system.screens && shown.length === 0 && (
         <section className="wrap pb-20 md:pb-28">
           <h2 className="heading">{t.inside}</h2>
           <figure className="mt-10">

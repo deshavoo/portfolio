@@ -1,6 +1,10 @@
+import type { StaticImageData } from "next/image";
 import arContent from "@/images/system-ar-content.webp";
 import arSales from "@/images/system-ar-sales.webp";
 import arTasks from "@/images/system-ar-tasks.webp";
+import arSocial1 from "@/images/social-ar-1.webp";
+import arSocial2 from "@/images/social-ar-2.webp";
+import arSocial3 from "@/images/social-ar-3.webp";
 import { certificationsAr, jobsAr, requestsAr, sitesAr, skillGroupsAr, skillItemsAr, systemsAr } from "./arabic";
 import { certifications, jobs, skills } from "./profile";
 import { sites, type Site } from "./sites";
@@ -9,6 +13,12 @@ import type { Lang } from "./ui";
 
 const toStops = (list: [string, string][]): Stop[] => list.map(([name, note]) => ({ name, note }));
 
+// Systems with an Arabic version of their screens. The rest use the same images in both languages.
+const arabicScreens: Record<string, StaticImageData[]> = {
+  "hr-operations-platform": [arTasks, arSales, arContent],
+  "social-publishing-platform": [arSocial1, arSocial2, arSocial3],
+};
+
 const localSystems: System[] = systems.map((s) => {
   const { stops, steps, caption, ...text } = systemsAr[s.slug];
   return {
@@ -16,7 +26,7 @@ const localSystems: System[] = systems.map((s) => {
     ...text,
     steps,
     stops: toStops(stops),
-    screens: s.screens && { images: [arTasks, arSales, arContent], caption: caption ?? "" },
+    screens: s.screens && { images: arabicScreens[s.slug] ?? s.screens.images, caption: caption ?? "" },
   };
 });
 
