@@ -1,0 +1,872 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: var(--font-latin, "Overpass"), var(--font-arabic, "Alexandria"), system-ui, sans-serif;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 2rem;
+  --color-brand: #0a1338;
+  --color-ink: #070d28;
+  --color-sky: #b9c8f5;
+  --color-signal: #ffb31f;
+}
+
+/* These change with the theme. stage and soft colour the header, hero and contact. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-stage: var(--stage);
+  --color-soft: var(--soft);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5fb;
+  --surface: #ffffff;
+  --text: #0a1338;
+  --muted: #4a5680;
+  --accent: #2f55f0;
+  --line: #d0d9ef;
+  --stage: #f3f5fb;
+  --soft: #4a5680;
+  --fill: #0a1338;
+  --fill-hover: #1557ff;
+  --fill-text: #ffffff;
+  --field-line: #7886b5;
+  --error: #b3261e;
+  --tint: rgb(10 19 56 / 0.08);
+  --tint-hover: rgb(10 19 56 / 0.16);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050a20;
+  --surface: #0f1a45;
+  --text: #edf1ff;
+  --muted: #a9b6e0;
+  --accent: #7d9bff;
+  --line: #25336f;
+  --stage: var(--color-brand);
+  --soft: var(--color-sky);
+  --fill: #ffffff;
+  --fill-hover: var(--color-sky);
+  --fill-text: var(--color-ink);
+  --field-line: #5d6fb5;
+  --error: #ff9d94;
+  --tint: rgb(255 255 255 / 0.12);
+  --tint-hover: rgb(255 255 255 / 0.24);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background: var(--bg);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bg-ink :focus-visible,
+  [data-theme="dark"] .bg-stage :focus-visible {
+    outline-color: var(--color-signal);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 64rem) {
+    /* Leaves room for the language and theme buttons at the side. */
+    .wrap {
+      width: min(100% - 9rem, 78rem);
+    }
+  }
+  .side-tools {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .side-tools {
+      position: fixed;
+      z-index: 30;
+      left: 0.75rem;
+      top: 50%;
+      display: grid;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border: 2px solid var(--color-ink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--color-ink);
+      translate: 0 -50%;
+    }
+  }
+  .side-tools nav {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .side-tools .icon-button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .side-tools .icon-button:hover {
+    background: var(--color-sky);
+  }
+  .whatsapp {
+    position: fixed;
+    z-index: 30;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    padding-inline: 0.875rem;
+    border-radius: 999px;
+    background: #0f8045;
+    color: #fff;
+    font-weight: 700;
+    direction: ltr;
+    box-shadow: 0 0 0 2px #fff;
+    transition: background-color 0.2s;
+  }
+  .whatsapp:hover {
+    background: #0b6b39;
+  }
+  .whatsapp-label {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 0.35s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .whatsapp-label > span {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .whatsapp-label > span::after {
+    content: "";
+    display: inline-block;
+    width: 0.7rem;
+  }
+  .whatsapp:focus-visible .whatsapp-label {
+    grid-template-columns: 1fr;
+  }
+  .whatsapp:focus-visible {
+    border-radius: 999px;
+  }
+  @media (hover: hover) {
+    .whatsapp:hover .whatsapp-label {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (min-width: 64rem) {
+    .whatsapp {
+      right: 0.75rem;
+      top: 50%;
+      bottom: auto;
+      height: 3.25rem;
+      padding-inline: 0.75rem;
+      translate: 0 -50%;
+    }
+  }
+  .lang-option {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition: background-color 0.2s;
+  }
+  .lang-option:hover {
+    background: var(--color-sky);
+  }
+  .lang-option[aria-current] {
+    background: var(--color-signal);
+  }
+  .title {
+    font-size: clamp(2.3rem, 4.9vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .heading {
+    font-size: clamp(1.8rem, 3.3vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-signal);
+  }
+  .nav-link {
+    font-weight: 600;
+    padding-block: 0.4rem;
+    background: linear-gradient(var(--color-signal) 0 0) 0 100% / 0 3px no-repeat;
+    transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-link:hover {
+    background-size: 100% 3px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.2rem 1.4rem 0;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .button-fill {
+    background: var(--fill);
+    color: var(--fill-text);
+  }
+  .button-fill:hover {
+    background: var(--fill-hover);
+  }
+  .button-line {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .button-line:hover {
+    background: var(--tint);
+  }
+  .button:disabled {
+    opacity: 0.65;
+  }
+  .icon-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+  }
+  .icon-button:hover {
+    background: var(--tint);
+  }
+  .chip {
+    min-height: 2.75rem;
+    padding: 0.2rem 1.1rem 0;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--tint);
+    transition: background-color 0.2s;
+  }
+  .chip:hover {
+    background: var(--tint-hover);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+  .menu {
+    position: fixed;
+    inset: 4.5rem 0 auto 0;
+    width: 100%;
+    padding: 1rem 1.25rem 1.75rem;
+    background: var(--stage);
+    color: var(--text);
+    border-bottom: 2px solid var(--line);
+    transition: opacity 0.2s, translate 0.25s;
+  }
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      translate: 0 -0.75rem;
+    }
+  }
+  .form-card {
+    container-type: inline-size;
+    align-self: start;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: 1.5rem;
+    background: var(--surface);
+    border: 2px solid var(--line);
+  }
+  @container (max-width: 26rem) {
+    .form-card .stops {
+      font-size: 0.85rem;
+    }
+  }
+  .form-done {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: 26rem;
+  }
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+  .field label {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .field :is(input, textarea) {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 2px solid var(--field-line);
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .field textarea {
+    min-height: 8rem;
+    resize: vertical;
+    field-sizing: content;
+    max-height: 24rem;
+  }
+  .field :is(input, textarea):focus {
+    border-color: var(--accent);
+    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 0;
+    border-radius: 0.75rem;
+  }
+  .field [aria-invalid] {
+    border-color: var(--error);
+  }
+  .field-error {
+    color: var(--error);
+    font-weight: 600;
+  }
+  [dir="rtl"] .field input[dir="ltr"] {
+    text-align: right;
+  }
+  .chip-radio {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .chip-radio:has(:checked) {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+  .chip-radio:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .button-send {
+    justify-content: center;
+    width: 100%;
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+  }
+  .button-send[data-ready] {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+  .button-send[data-ready]:hover {
+    background: color-mix(in srgb, var(--color-signal) 82%, #fff);
+  }
+
+  /* A line with n stops. The dot sits at stop number --at. */
+  .stops {
+    --step: calc(100% / var(--n));
+    --hole: var(--surface);
+    position: relative;
+    font-weight: 600;
+  }
+  .stops :is(ol, ul) {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+  }
+  .stops :is(ol, ul)::before,
+  .stops :is(ol, ul)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.5rem;
+    top: 0.5rem;
+    height: 0.5rem;
+    border-radius: 1rem;
+    width: calc(var(--step) * (var(--n) - 1));
+    background: var(--line);
+  }
+  .stops :is(ol, ul)::after {
+    width: calc(var(--step) * var(--at));
+    background: var(--accent);
+    transition: width 0.55s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .stops li {
+    position: relative;
+    padding-top: 2.1rem;
+    color: var(--muted);
+  }
+  .stops li[data-reached] {
+    color: var(--text);
+  }
+  .stops li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 0;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 5px solid var(--line);
+    background: var(--hole);
+    transition: border-color 0.3s 0.2s;
+  }
+  .stops li[data-reached]::before {
+    border-color: var(--accent);
+  }
+  .stops-dot {
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: calc(var(--step) * var(--at) - 0.2rem);
+    top: -0.2rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--color-signal);
+    border: 4px solid var(--color-ink);
+    transition: inset-inline-start 0.55s cubic-bezier(0.65, 0, 0.25, 1), top 0.55s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  /* Footer: the same line as a site map. The dot goes to the stop being pointed at. */
+  .stops-links {
+    --at: 5;
+    --line: #2a397c;
+    --accent: #7d9bff;
+    --hole: var(--color-ink);
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    font-weight: 700;
+  }
+  .stops-links .stops-dot {
+    border-color: #fff;
+  }
+  .stops-links li {
+    color: inherit;
+    padding-top: 0;
+  }
+  .stops-links li::before {
+    border-color: var(--accent);
+  }
+  .stops-links a {
+    display: block;
+    padding-top: 2.4rem;
+    padding-bottom: 0.25rem;
+  }
+  .stops-links:has(li:nth-child(1) a:is(:hover, :focus-visible)) {
+    --at: 0;
+  }
+  .stops-links:has(li:nth-child(2) a:is(:hover, :focus-visible)) {
+    --at: 1;
+  }
+  .stops-links:has(li:nth-child(3) a:is(:hover, :focus-visible)) {
+    --at: 2;
+  }
+  .stops-links:has(li:nth-child(4) a:is(:hover, :focus-visible)) {
+    --at: 3;
+  }
+  .stops-links:has(li:nth-child(5) a:is(:hover, :focus-visible)) {
+    --at: 4;
+  }
+  @media (max-width: 47.99rem) {
+    .stops-links {
+      --row: 3.5rem;
+    }
+    .stops-links ul {
+      grid-template-columns: 1fr;
+    }
+    .stops-links a {
+      display: flex;
+      align-items: center;
+      height: var(--row);
+      padding: 0;
+      padding-inline-start: 3rem;
+    }
+    .stops-links li::before {
+      top: calc(var(--row) / 2 - 0.75rem);
+    }
+    .stops-links ul::before,
+    .stops-links ul::after {
+      top: calc(var(--row) / 2);
+      width: 0.5rem;
+      height: calc(var(--row) * (var(--n) - 1));
+    }
+    .stops-links ul::after {
+      height: calc(var(--row) * var(--at));
+      transition: height 0.55s cubic-bezier(0.65, 0, 0.25, 1);
+    }
+    .stops-links .stops-dot {
+      inset-inline-start: -0.2rem;
+      top: calc(var(--row) * (var(--at) + 0.5) - 0.95rem);
+    }
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.22em;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+  .footer-brand .logo {
+    height: 0.82em;
+    background-image: url("../images/logo-dark.webp");
+  }
+  .footer-list {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.75rem;
+    color: var(--color-sky);
+  }
+  .footer-list a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 5px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .footer-list a:hover {
+    color: #fff;
+    text-decoration-color: var(--color-signal);
+  }
+  footer .chip {
+    background: rgb(255 255 255 / 0.12);
+  }
+  footer .chip:hover {
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  /* Rows far below the fold skip layout and paint until the reader gets near. */
+  .defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 18rem;
+  }
+  .defer-tall {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 34rem;
+  }
+
+  .defer-page {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 60rem;
+  }
+
+  [data-full] :is(.defer, .defer-tall, .defer-page) {
+    content-visibility: visible;
+  }
+
+  /* The photo takes the shape of the D in the logo. */
+  .portrait {
+    width: min(100%, 27rem);
+    height: auto;
+    border-radius: 1.75rem 54% 54% 1.75rem / 1.75rem 50% 50% 1.75rem;
+  }
+
+  /* Brand pictures. Only the file for the current theme and screen is downloaded. */
+  .logo {
+    display: block;
+    height: 2.25rem;
+    aspect-ratio: 147 / 144;
+    background: url("../images/logo-light.webp") center / contain no-repeat;
+  }
+  [data-theme="dark"] .logo {
+    background-image: url("../images/logo-dark.webp");
+  }
+  .hero-art {
+    width: min(100%, 17rem);
+    margin-inline: auto;
+    aspect-ratio: 667 / 800;
+    background: url("../images/hero-small-light.webp") center / contain no-repeat;
+  }
+  [data-theme="dark"] .hero-art {
+    background-image: url("../images/hero-small-dark.webp");
+  }
+  @media (min-width: 64rem) {
+    .hero-art {
+      width: min(100%, 23.5rem);
+      aspect-ratio: 602 / 831;
+      background-image: url("../images/hero-light.webp");
+    }
+    [data-theme="dark"] .hero-art {
+      background-image: url("../images/hero-dark.webp");
+    }
+  }
+  [data-theme="dark"] .art-light,
+  :root:not([data-theme="dark"]) .art-dark {
+    display: none;
+  }
+  /* The ribbon follows the reading direction. */
+  [dir="rtl"] :is(.hero-art, .theme-art) {
+    scale: -1 1;
+  }
+
+  /* Route maps */
+  .route svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .route .route-tall,
+  .route .route-tall-big {
+    max-width: 22rem;
+  }
+  @container (min-width: 30rem) {
+    .route .route-tall {
+      display: none;
+    }
+  }
+  @container (max-width: 29.99rem) {
+    .route .route-wide {
+      display: none;
+    }
+  }
+  @container (min-width: 46rem) {
+    .route .route-tall-big {
+      display: none;
+    }
+  }
+  @container (max-width: 45.99rem) {
+    .route .route-wide-big {
+      display: none;
+    }
+  }
+  .route {
+    --track: var(--line);
+    --trail: var(--accent);
+    --hole: var(--bg);
+  }
+  [data-theme="dark"] .on-brand .route {
+    --track: #2a397c;
+    --trail: #7d9bff;
+    --hole: var(--color-brand);
+  }
+  .route-track {
+    stroke: var(--track);
+  }
+  .route-trail {
+    stroke: var(--trail);
+  }
+  .route-station circle {
+    fill: var(--hole);
+    stroke: var(--track);
+    transition: stroke 0.3s, fill 0.3s;
+  }
+  .route-station[data-reached="true"] circle {
+    fill: var(--trail);
+    stroke: var(--trail);
+  }
+  .route-station text {
+    fill: currentColor;
+    font-weight: 600;
+  }
+  .route-dot {
+    fill: var(--color-signal);
+    stroke: var(--color-ink);
+  }
+
+  /* Scroll line */
+  .scroll-line {
+    position: relative;
+    --y: 0px;
+    --p: 0;
+  }
+  .scroll-line::before,
+  .scroll-line::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.65rem;
+    top: 0.85rem;
+    width: 0.6rem;
+    height: var(--end, 100%);
+    border-radius: 1rem;
+    background: var(--line);
+  }
+  .scroll-line::after {
+    background: var(--accent);
+    transform: scaleY(var(--p));
+    transform-origin: top;
+  }
+  .scroll-line > li {
+    position: relative;
+    padding-block-end: 3.5rem;
+    padding-inline-start: 3.75rem;
+  }
+  .scroll-line > li:last-child {
+    padding-bottom: 0;
+  }
+  .scroll-line > li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 0.2rem;
+    top: 0.1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 5px solid var(--line);
+    background: var(--bg);
+    transition: border-color 0.3s;
+  }
+  .scroll-line > li[data-reached]::before {
+    border-color: var(--accent);
+  }
+  /* The moving dot rides on the first item so the list stays valid. */
+  .scroll-line > li:first-child::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: 0;
+    top: -0.1rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--color-signal);
+    border: 4px solid var(--color-ink);
+    transform: translateY(var(--y));
+  }
+
+  .strip {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  .shot-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+  }
+  .shot-button:disabled {
+    opacity: 0.35;
+  }
+}
+
+/* The ribbon draws itself: down the hero on load, up the career as the reader scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art {
+    mask: linear-gradient(#000 45%, transparent 55%) 0 0 / 100% 220%;
+    animation: pour 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes pour {
+    from {
+      mask-position: 0 100%;
+    }
+    to {
+      mask-position: 0 0;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .climb {
+      mask: linear-gradient(to right, #000 45%, transparent 55%) 0 0 / 220% 100%;
+      animation: climb linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 105%;
+    }
+    @keyframes climb {
+      from {
+        mask-position: 85% 0;
+      }
+      to {
+        mask-position: 0 0;
+      }
+    }
+  }
+}
+
+/* Screenshots open like a shutter as they scroll in. Browser-driven, no script. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .site-shot {
+      animation: shutter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes shutter {
+      from {
+        clip-path: inset(45% 8% 0 8% round 0.75rem);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 0.75rem);
+      }
+    }
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .strip {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Arabic: letters join, so no tracking. Dots and hamzas sit far above and below
+   the letters, so lines need much more room than Latin ones. */
+[dir="rtl"] * {
+  letter-spacing: 0;
+}
+[dir="rtl"] :is(h1, h2, h3, .title, .heading) {
+  line-height: 1.78;
+  font-weight: 700;
+}
+[dir="rtl"] .title {
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+}
+[dir="rtl"] .heading {
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+}
+[dir="rtl"] :is(body, p, li, dt, dd, legend, label, figcaption) {
+  line-height: 1.9;
+}
+[dir="rtl"] :is(.chip, .button) {
+  line-height: 1.5;
+}
+[dir="rtl"] .nav-link {
+  background-position: 100% 100%;
+}
+[dir="rtl"] :is(.button, .chip) {
+  padding-top: 0;
+}
