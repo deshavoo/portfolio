@@ -774,33 +774,32 @@
   }
 }
 
-/* The ribbon draws itself: down the hero on load, up the career as the reader scrolls. */
+/* The ribbon draws itself: down the hero on load, up the career as the reader scrolls.
+   Uses clip-path: an animated gradient mask here kept the GPU busy and froze the page while loading. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-art {
-    mask: linear-gradient(#000 45%, transparent 55%) 0 0 / 100% 220%;
     animation: pour 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
   @keyframes pour {
     from {
-      mask-position: 0 100%;
+      clip-path: inset(0 0 100% 0);
     }
     to {
-      mask-position: 0 0;
+      clip-path: inset(0);
     }
   }
   @supports (animation-timeline: view()) {
     .climb {
-      mask: linear-gradient(to right, #000 45%, transparent 55%) 0 0 / 220% 100%;
       animation: climb linear both;
       animation-timeline: view();
       animation-range: entry 10% entry 105%;
     }
     @keyframes climb {
       from {
-        mask-position: 85% 0;
+        clip-path: inset(0 100% 0 0);
       }
       to {
-        mask-position: 0 0;
+        clip-path: inset(0);
       }
     }
   }
